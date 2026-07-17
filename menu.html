@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wistara — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#181510;
+    --dark2:#1c1812;
+    --orange:#E8863E;
+    --orange-dark:#d9752e;
+    --cream:#fdfbf7;
+    --text-dark:#1b1812;
+    --text-gray:#7a756d;
+    --text-gray-light:#a89f93;
+    --border:#2a2620;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--cream);
+    color:var(--text-dark);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;object-fit:cover;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+  .eyebrow{
+    color:var(--orange);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:inline-block;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative;
+    z-index:900;
+    background:var(--dark);
+    padding:26px 0;
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;letter-spacing:.5px;}
+  .logo svg{width:22px;height:22px;}
+  nav ul{display:flex;gap:38px;}
+  nav a{color:#cfc9c0;font-size:14.5px;font-weight:500;transition:color .2s;}
+  nav a.active{color:var(--orange);}
+  nav a:hover{color:#fff;}
+  .phone{color:#fff;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:70px 0 0;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:44px;
+    font-weight:700;
+    line-height:1.2;
+    margin-bottom:18px;
+    letter-spacing:-.5px;
+  }
+  .hero p{
+    color:var(--text-gray-light);
+    font-size:15px;
+    max-width:400px;
+    margin-bottom:32px;
+  }
+  .btn-row{display:flex;align-items:center;gap:26px;}
+  .btn-orange{
+    background:var(--orange);
+    color:#fff;
+    padding:14px 26px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:700;
+    display:inline-block;
+  }
+  .btn-ghost{
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .hero-dark-bg{
+    position:absolute;
+    top:0;left:0;right:0;
+    height:560px;
+    background:var(--dark);
+    z-index:-1;
+  }
+  .hero-img-wrap{
+    position:relative;
+  }
+  .hero-img-wrap img{
+    border-radius:16px;
+    width:100%;
+    height:560px;
+    object-fit:cover;
+    box-shadow:0 40px 70px -25px rgba(0,0,0,.35);
+  }
+  .badge{
+    position:absolute;
+    left:-32px;
+    bottom:170px;
+    width:96px;height:96px;
+    background:var(--orange-dark);
+    border-radius:50%;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:11.5px;
+    font-weight:700;
+    line-height:1.3;
+    font-style:italic;
+    border:4px solid var(--dark);
+  }
+
+  /* ---------- BRAND LOGOS ---------- */
+  .brands{
+    background:var(--cream);
+    padding:36px 0 70px;
+    overflow:hidden;
+  }
+  .brands-row{
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:70px;
+    animation: slideInLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  @keyframes slideInLeft {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .brand-logo{display:flex;align-items:center;gap:9px;opacity:.85; transition: opacity 0.3s, transform 0.3s;}
+  .brand-logo:hover { opacity: 1; transform: scale(1.05); }
+  .brand-logo svg{flex-shrink:0;}
+  .brand-logo .b-name{
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.3px;
+    color:#2b2822;
+    line-height:1.1;
+  }
+  .brand-logo .b-sub{
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.8px;
+    color:#8a8378;
+    text-transform:uppercase;
+  }
+  .brand-logo.shield .b-name{font-size:13px;}
+  .brand-logo.kauai .b-name{font-family:Georgia, serif;font-style:italic;font-size:17px;letter-spacing:.5px;}
+  .brand-logo.italia .b-name{font-size:12px;}
+  .brand-logo.italia .b-sub{font-size:8px;}
+
+  .brands .wrap{padding-left:0;}
+  .overview{
+    background:var(--cream);
+    padding:90px 0;
+  }
+  .overview-grid{
+    display:grid;
+    grid-template-columns:.95fr 1.05fr;
+    gap:70px;
+    align-items:center;
+  }
+  .overview-img{
+    border-radius:14px;
+    width:100%;
+    height:540px;
+    object-fit:cover;
+  }
+  .overview h2{
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    margin-bottom:20px;
+    letter-spacing:-.5px;
+  }
+  .overview p{
+    color:var(--text-gray);
+    font-size:15px;
+    margin-bottom:36px;
+    max-width:460px;
+  }
+  .stats{display:flex;gap:60px;}
+  .stat b{font-size:30px;font-weight:800;color:var(--text-dark);}
+  .stat b .plus{display:inline;color:var(--orange);}
+  .stat > span{display:block;color:var(--text-gray);font-size:13.5px;margin-top:6px;}
+
+
+  /* ---------- SIGNATURE MENU (dark) ---------- */
+  .signature{
+    background:var(--dark);
+    padding:90px 0 60px;
+  }
+  .sig-top{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    margin-bottom:70px;
+  }
+  .sig-top h2{
+    color:#fff;
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:-.5px;
+  }
+  .sig-top p{color:var(--text-gray-light);font-size:15px;align-self:center;}
+
+  .latte-block h3{color:#fff;font-size:20px;font-weight:700;margin-bottom:10px;}
+  .latte-block p{color:var(--text-gray-light);font-size:14.5px;max-width:480px;margin-bottom:34px;}
+  .latte-row{display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;align-items:start;}
+  .menu-list li{
+    list-style:none;
+    color:var(--text-gray-light);
+    font-size:15px;
+    font-weight:600;
+    padding:10px 14px;
+    transition:color .2s, padding-left .2s, background .2s;
+    cursor:pointer;
+    border-radius:6px;
+  }
+  .menu-list li.active, .menu-list li:hover{
+    color:var(--orange);
+    padding-left:20px;
+    background:rgba(232,134,62,.08);
+  }
+  .menu-list li:hover{color:var(--orange);padding-left:20px;}
+  .latte-text-img{display:flex;flex-direction:column;height:480px;}
+  .latte-text-img img{border-radius:0;width:100%;flex:1;min-height:0;object-fit:cover;}
+  .img-tall{border-radius:0;width:100%;height:480px;object-fit:cover;object-position:top;}
+
+  /* ---------- BLOG ---------- */
+  .blog{
+    background:var(--cream);
+    padding:90px 0;
+  }
+  .blog-head{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:60px;
+    margin-bottom:56px;
+    align-items:end;
+  }
+  .blog-head h2{font-size:32px;font-weight:700;letter-spacing:-.5px;line-height:1.25;}
+  .blog-head p{color:var(--text-gray);font-size:14.5px;}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  
+  /* Shared Base for Blog Cards */
+  .blog-card{
+    border-radius:16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+    position: relative;
+    z-index: 1;
+  }
+  .blog-card img{
+    border-radius:10px;
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    margin-bottom:24px;
+    transition: transform 0.5s ease;
+  }
+  .blog-card h4{font-size:18px;font-weight:800;margin-bottom:12px;line-height:1.35;}
+  .blog-card p{font-size:14px;margin-bottom:20px; flex-grow: 1; opacity: 0.85;}
+  .blog-card a{font-weight:700;font-size:14px;text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 6px;}
+
+  /* UNIQUE DESIGN 1: Dark Premium Card */
+  .blog-card:nth-child(1) {
+    background: var(--dark);
+    color: #fff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  .blog-card:nth-child(1) a { color: var(--orange); }
+  .blog-card:nth-child(1):hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.25); }
+  .blog-card:nth-child(1):hover img { transform: scale(1.05); }
+
+  /* UNIQUE DESIGN 2: Vibrant Orange Card */
+  .blog-card:nth-child(2) {
+    background: var(--orange);
+    color: #fff;
+    transform: translateY(20px); /* Staggered layout */
+  }
+  .blog-card:nth-child(2) a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .blog-card:nth-child(2):hover { transform: translateY(10px); box-shadow: 0 20px 40px rgba(232, 134, 62, 0.4); }
+  .blog-card:nth-child(2):hover img { transform: scale(1.05) rotate(2deg); }
+
+  /* UNIQUE DESIGN 3: Minimalist Outline Card */
+  .blog-card:nth-child(3) {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text-dark);
+  }
+  .blog-card:nth-child(3) img { border-radius: 50%; height: 160px; width: 160px; margin: 0 auto 24px; border: 4px solid var(--cream); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+  .blog-card:nth-child(3) a { color: var(--orange); }
+  .blog-card:nth-child(3):hover { border-color: var(--orange); background: #fff; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+  .blog-card:nth-child(3):hover img { transform: scale(1.1); }
+
+
+  /* ---------- FUN SECTION ---------- */
+  .fun{
+    background:var(--dark);
+    padding:90px 0;
+  }
+  .fun-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    margin-bottom:40px;
+  }
+  .fun h2{color:#fff;font-size:32px;font-weight:700;line-height:1.25;letter-spacing:-.5px;}
+  .fun p{color:var(--text-gray-light);font-size:14.5px;margin:20px 0 26px;max-width:460px;}
+  .fun-contact{display:flex;gap:26px;color:var(--text-gray-light);font-size:14px;font-weight:600;}
+  .fun-main-img{border-radius:14px;width:100%;height:340px;object-fit:cover;}
+  .fun-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .thumb{border-radius:0;}
+  .thumb img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;}
+  .thumb span{
+    display:block;
+    margin-top:14px;
+    color:#fff;font-size:14px;font-weight:600;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--dark2);
+    border-top:1px solid var(--border);
+    padding:64px 0 0;
+    color:var(--text-gray-light);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1.2fr;
+    gap:40px;
+    padding-bottom:48px;
+  }
+  .footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;letter-spacing:.5px;margin-bottom:16px;}
+  .footer-logo svg{width:22px;height:22px;}
+  .footer-col p{font-size:13.5px;line-height:1.7;max-width:280px;}
+  .footer-col h5{color:#fff;font-size:14px;font-weight:700;margin-bottom:18px;letter-spacing:.3px;text-transform:uppercase;}
+  .footer-col ul{display:flex;flex-direction:column;gap:12px;}
+  .footer-col ul a{font-size:13.5px;color:var(--text-gray-light);transition:color .2s;}
+  .footer-col ul a:hover{color:var(--orange);}
+  .footer-social{display:flex;gap:12px;margin-top:18px;}
+  .footer-social a{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:#fff;transition:background .2s,border-color .2s;
+  }
+  .footer-social a:hover{background:var(--orange);border-color:var(--orange);}
+  .footer-bottom{
+    border-top:1px solid var(--border);
+    padding:22px 0;
+    text-align:center;
+    font-size:13px;
+  }
+
+  /* ============================================================
+     CARD ANIMATIONS — 3 unique styles, one per card section
+  ============================================================ */
+
+  /* ── Scroll reveal base ── */
+  .reveal-card{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .65s cubic-bezier(.4,0,.2,1),
+               transform .65s cubic-bezier(.4,0,.2,1);
+  }
+  .reveal-card.visible{opacity:1;transform:none;}
+  .d1{transition-delay:.08s;} .d2{transition-delay:.18s;} .d3{transition-delay:.28s;}
+
+  /* ── SECTION 1: Menu cards — shimmer + slide-up on hover ── */
+  .latte-block{
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .menu-list li{
+    border-radius:6px;
+    transition:color .2s, padding-left .2s, background .2s;
+  }
+  .menu-list li:hover{
+    background:rgba(232,134,62,.08);
+  }
+  /* animated orange underline on latte images */
+  .latte-text-img,
+  .img-tall{
+    position:relative;
+    overflow:hidden;
+    transition:transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .latte-text-img:hover,
+  .img-tall:hover{
+    transform:scale(1.025);
+  }
+  .latte-text-img::after,
+  .img-tall::after{
+    content:'';
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--orange),#f5a55a);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .latte-text-img:hover::after,
+  .img-tall:hover::after{
+    transform:scaleX(1);
+  }
+
+  /* (Animations moved to inline styles above for blog cards) */
+  /* shared image shimmer on all blog cards */
+  .blog-card .img-wrap{
+    overflow:hidden;
+    position:relative;
+  }
+  .blog-card .img-wrap::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%);
+    transform:translateX(-100%);
+    transition:transform .55s ease;
+  }
+  .blog-card:hover .img-wrap::after{
+    transform:translateX(100%);
+  }
+
+  /* ── SECTION 3: Fun thumbs — 3 different animations ── */
+  /* Thumb 1: zoom + rotate */
+  .thumb{
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+  }
+  .thumb img{
+    transition:transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .thumb span{
+    position:relative;z-index:2;
+  }
+  /* reveal label on hover (all) */
+  .thumb span{
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .3s, transform .3s;
+  }
+  .thumb:hover span{
+    opacity:1;
+    transform:none;
+  }
+  /* Thumb 1 — zoom-rotate */
+  .fun-thumbs .thumb:nth-child(1) img{
+    transition:transform .5s cubic-bezier(.4,0,.2,1), filter .3s;
+  }
+  .fun-thumbs .thumb:nth-child(1):hover img{
+    transform:scale(1.13) rotate(-2deg);
+    filter:brightness(1.1) saturate(1.2);
+  }
+  /* Thumb 2 — orange color wash */
+  .fun-thumbs .thumb:nth-child(2)::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(232,134,62,.55),rgba(207,109,34,.35));
+    opacity:0;
+    transition:opacity .35s;
+  }
+  .fun-thumbs .thumb:nth-child(2):hover::after{
+    opacity:1;
+  }
+  .fun-thumbs .thumb:nth-child(2):hover img{
+    transform:scale(1.08);
+  }
+  /* Thumb 3 — left accent bar slide */
+  .fun-thumbs .thumb:nth-child(3)::before{
+    content:'';
+    position:absolute;top:0;left:0;bottom:0;width:4px;z-index:2;
+    background:var(--orange);
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .fun-thumbs .thumb:nth-child(3):hover::before{
+    transform:scaleY(1);
+  }
+  .fun-thumbs .thumb:nth-child(3):hover img{
+    transform:scale(1.1) translateX(-3px);
+  }
+
+  /* ── Standalone Images (Hero, Overview, Fun) ── */
+  /* Hero Image - Gentle float & subtle shadow pop */
+  .hero-img-wrap img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s ease;
+  }
+  .hero-img-wrap:hover img {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 45px 80px -25px rgba(0,0,0,0.45);
+  }
+  /* The badge gets a spinning animation */
+  .badge {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hero-img-wrap:hover .badge {
+    transform: rotate(15deg) scale(1.1);
+  }
+
+  /* Overview Image - Grayscale to Color & Zoom */
+  .overview-img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.6s ease;
+    filter: grayscale(40%);
+  }
+  .overview-img:hover {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+  }
+
+  /* Fun Main Image - 3D Perspective Tilt */
+  .fun-main-img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.6s ease;
+    transform: perspective(800px) rotateX(0) rotateY(0);
+  }
+  .fun-main-img:hover {
+    transform: perspective(800px) rotateX(4deg) rotateY(-4deg) scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media(max-width:900px){
+    .wrap{padding:0 22px;}
+    .hero-grid,.overview-grid,.sig-top,.blog-head,.fun-grid,.latte-row,.footer-grid{grid-template-columns:1fr;}
+    .blog-grid{grid-template-columns:1fr 1fr;}
+    .fun-thumbs{grid-template-columns:1fr 1fr;}
+    nav ul{display:none;}
+    .phone{display:none;}
+    .hamburger{display:flex !important;}
+    .hero h1{font-size:32px;}
+    .hero-dark-bg{height:520px;}
+    .hero-img-wrap img{height:320px;}
+    .badge{left:auto;right:16px;bottom:-30px;width:78px;height:78px;font-size:10px;}
+    .brands-row{flex-wrap:wrap;justify-content:center;gap:26px 34px;}
+    .stats{flex-wrap:wrap;gap:30px;}
+    .latte-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 16px;}
+    .blog-grid{grid-template-columns:1fr;}
+    .fun-thumbs{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:26px;}
+    .btn-row{flex-wrap:wrap;gap:14px;}
+  }
+
+  /* Hamburger (mobile only) */
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:8px;
+    cursor:pointer;
+    padding:4px;
+    border-radius:6px;
+    background:none;
+    border:none;
+  }
+  .hamburger span{
+    display:block;
+    width:32px;height:1.5px;
+    background:#fff;
+    border-radius:2px;
+    transition:transform .3s, opacity .2s;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(9.5px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg);}
+
+  /* Mobile drawer */
+  .mob-drawer{
+    display:none;
+    position:fixed;inset:0;z-index:800;
+    background:rgba(24,21,16,.96);
+    backdrop-filter:blur(16px);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s;
+  }
+  .mob-drawer.open{opacity:1;pointer-events:all;}
+  .mob-drawer a{
+    color:rgba(255,255,255,.75);
+    font-size:22px;
+    font-weight:700;
+    transition:color .2s;
+  }
+  .mob-drawer a:hover{color:var(--orange);}
+  .mob-drawer a:hover{color:var(--orange);}
+
+/* ============================================================
+   SHARED INNER-PAGE STYLES (About, Menu, Facility, Reviews, Contact)
+   ============================================================ */
+.page-hero{
+  position:relative;
+  background:var(--dark);
+  padding:110px 0 100px;
+  text-align:center;
+  overflow:hidden;
+  isolation:isolate;
+}
+.page-hero::before{
+  content:'';
+  position:absolute;
+  inset:-20px;
+  background-image:url('https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+  z-index:-2;
+  animation:heroBgPan 16s ease-in-out infinite alternate;
+}
+.page-hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(24,21,16,.88) 0%, rgba(24,21,16,.72) 55%, rgba(24,21,16,.92) 100%);
+  z-index:-1;
+}
+@keyframes heroBgPan{
+  0%{transform:scale(1.08) translate(0,0);}
+  100%{transform:scale(1.18) translate(-1.5%,-1.5%);}
+}
+.page-hero h1{
+  color:#fff;
+  font-size:38px;
+  font-weight:700;
+  letter-spacing:-.5px;
+  margin-bottom:10px;
+}
+.page-hero p{
+  color:var(--text-gray-light);
+  font-size:15px;
+  max-width:520px;
+  margin:0 auto;
+}
+.crumb{
+  color:var(--text-gray-light);
+  font-size:13px;
+  margin-top:16px;
+}
+.crumb a{color:var(--orange);font-weight:600;}
+.section-pad{padding:90px 0;}
+
+/* About page */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:90px;}
+.story-grid img{border-radius:14px;width:100%;height:460px;object-fit:cover;}
+.story-grid h2{font-size:30px;font-weight:700;margin-bottom:18px;letter-spacing:-.5px;}
+.story-grid p{color:var(--text-gray);font-size:15px;margin-bottom:16px;}
+
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:90px;}
+.value-card{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:34px 28px;text-align:center;}
+.value-card .icon{font-size:30px;margin-bottom:16px;}
+.value-card h4{font-size:17px;font-weight:800;margin-bottom:10px;}
+.value-card p{color:var(--text-gray);font-size:14px;}
+
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.team-card{text-align:center;}
+.team-card img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:14px;}
+.team-card h5{font-size:15px;font-weight:800;}
+.team-card span{font-size:12.5px;color:var(--orange);font-weight:600;}
+
+/* Menu page */
+.menu-tabs{display:flex;justify-content:center;gap:14px;margin-bottom:56px;flex-wrap:wrap;}
+.menu-tab{
+  padding:10px 20px;border-radius:30px;font-size:13.5px;font-weight:700;
+  border:1px solid var(--border);color:var(--text-dark);cursor:pointer;
+  background:#fff;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease;
+  font-family:inherit;
+}
+.menu-tab:hover{transform:translateY(-2px);}
+.menu-tab.active{background:var(--orange);color:#fff;border-color:var(--orange);}
+.menu-section{margin-bottom:64px;}
+.menu-section.hidden{display:none;}
+.menu-section h3{
+  font-size:22px;font-weight:800;margin-bottom:26px;color:var(--text-dark);
+  display:flex;align-items:center;gap:10px;
+}
+.menu-section h3::after{content:'';flex:1;height:1px;background:var(--border);}
+.full-menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.menu-item{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 14px 30px -20px rgba(27,24,18,.2);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.menu-item:hover{
+  transform:translateY(-8px);
+  box-shadow:0 28px 48px -22px rgba(27,24,18,.32);
+  border-color:rgba(232,134,62,.4);
+}
+.menu-item .mi-left{display:flex;flex-direction:column;flex:1;}
+.menu-item .mi-thumb{
+  width:100%;height:180px;border-radius:0;object-fit:cover;
+  box-shadow:none;transition:transform .5s ease;
+}
+.menu-item:hover .mi-thumb{transform:scale(1.06);}
+.menu-item .mi-left > div{padding:18px 20px 22px;}
+.menu-item .mi-name{font-weight:700;font-size:16px;margin-bottom:6px;}
+.menu-item .mi-desc{font-size:13px;color:var(--text-gray);line-height:1.55;}
+.menu-item .mi-price{
+  position:absolute;
+  top:14px;right:14px;
+  background:#fff;
+  color:var(--orange-dark);
+  font-weight:800;
+  font-size:13px;
+  padding:7px 13px;
+  border-radius:30px;
+  box-shadow:0 8px 16px -6px rgba(0,0,0,.3);
+  z-index:2;
+  white-space:nowrap;
+}
+
+/* Facility page gallery */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.gallery-grid img{width:100%;height:260px;object-fit:cover;border-radius:12px;}
+.gallery-grid .tall{height:542px;grid-row:span 2;}
+
+.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px;}
+.amenity{text-align:center;padding:24px 16px;}
+.amenity .icon{font-size:26px;margin-bottom:12px;}
+.amenity h5{font-size:14.5px;font-weight:700;}
+
+/* Reviews page */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.review-card{
+  background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:26px;
+}
+.review-card .stars{color:var(--orange);font-size:14px;margin-bottom:14px;}
+.review-card p{font-size:14px;color:var(--text-dark);margin-bottom:20px;line-height:1.6;}
+.review-person{display:flex;align-items:center;gap:12px;}
+.review-person img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+.review-person h6{font-size:14px;font-weight:800;}
+.review-person span{font-size:12px;color:var(--text-gray);}
+
+/* Contact page */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.contact-info-card{background:var(--dark);border-radius:16px;padding:44px;color:#fff;}
+.contact-info-card h3{font-size:22px;font-weight:700;margin-bottom:24px;}
+.contact-info-card .row{display:flex;gap:14px;margin-bottom:22px;font-size:14.5px;color:var(--text-gray-light);}
+.contact-info-card .row b{color:#fff;display:block;margin-bottom:2px;}
+.contact-form label{
+  display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-dark);
+}
+.contact-form .field{margin-bottom:20px;}
+.contact-form input,
+.contact-form textarea{
+  width:100%;padding:13px 16px;border-radius:8px;border:1px solid var(--border);
+  font-family:inherit;font-size:14px;background:#fff;
+}
+.contact-form textarea{resize:vertical;min-height:120px;}
+.contact-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.map-embed{width:100%;height:340px;border-radius:14px;overflow:hidden;margin-top:40px;border:0;}
+
+@media(max-width:1000px){
+  .full-menu-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  .story-grid,.values-grid,.team-grid,.gallery-grid,.amenities-grid,.reviews-grid,.contact-grid{
+    grid-template-columns:1fr;
+  }
+  .gallery-grid .tall{height:260px;grid-row:auto;}
+  .contact-form .row2{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .full-menu-grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap nav-row">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 18L6 9L9 14L12 5L15 13L18 8L21 18" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        WISTARA
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" class="active">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="facility.html">Facility</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="phone">📞 (406) 555-0120</div>
+      <button class="hamburger" id="ham" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mob-drawer" id="drawer">
+    <a href="index.html" class="mob-link">Home</a>
+    <a href="menu.html" class="mob-link">Menu</a>
+    <a href="about.html" class="mob-link">About Us</a>
+    <a href="facility.html" class="mob-link">Facility</a>
+    <a href="reviews.html" class="mob-link">Reviews</a>
+    <a href="contact.html" class="mob-link">Contact</a>
+    <a href="tel:4065550120" class="btn-orange mob-link" style="margin-top:8px;">📞 (406) 555-0120</a>
+  </div>
+
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Full Menu</span>
+      <h1>Everything We Pour &amp; Serve</h1>
+      <p>Western, Asian, and Indonesian flavors — prepared by our baristas and chefs to fuel your break.</p>
+      <div class="crumb"><a href="index.html">Home</a> / Menu</div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="wrap">
+      <div class="menu-tabs">
+        <button type="button" class="menu-tab active" data-target="tab-coffee">Coffee</button>
+        <button type="button" class="menu-tab" data-target="tab-non-coffee">Non-Coffee</button>
+        <button type="button" class="menu-tab" data-target="tab-food">Food &amp; Bites</button>
+      </div>
+
+      <div class="menu-section" id="tab-coffee">
+        <h3>Coffee</h3>
+        <div class="full-menu-grid">
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1462917882517-e150004895fa?auto=format&fit=crop&w=200&q=80" alt="Espresso shot">
+            <div>
+              <div class="mi-name">Espresso</div>
+              <div class="mi-desc">Double shot, pulled fresh</div>
+            </div>
+          </div>
+          <div class="mi-price">$3.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1499961524705-bfd103e65a6d?auto=format&fit=crop&w=200&q=80" alt="Americano coffee">
+            <div>
+              <div class="mi-name">Americano</div>
+              <div class="mi-desc">Espresso topped with hot water</div>
+            </div>
+          </div>
+          <div class="mi-price">$3.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=200&q=80" alt="Cappuccino with latte art">
+            <div>
+              <div class="mi-name">Cappuccino</div>
+              <div class="mi-desc">Equal parts espresso, milk, foam</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.20</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=200&q=80" alt="Caffe latte">
+            <div>
+              <div class="mi-name">Caffe Latte</div>
+              <div class="mi-desc">Espresso with steamed milk</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.20</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1600056781444-55f3b64235e3?auto=format&fit=crop&w=200&q=80" alt="Iced Kopi Susu">
+            <div>
+              <div class="mi-name">Iced Kopi Susu</div>
+              <div class="mi-desc">Indonesian-style sweet iced coffee</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1611564494260-6f21b80af7ea?auto=format&fit=crop&w=200&q=80" alt="Wistara Signature Latte">
+            <div>
+              <div class="mi-name">Wistara Signature Latte</div>
+              <div class="mi-desc">House blend with palm-sugar syrup</div>
+            </div>
+          </div>
+          <div class="mi-price">$5.00</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="menu-section hidden" id="tab-non-coffee">
+        <h3>Non-Coffee</h3>
+        <div class="full-menu-grid">
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=200&q=80" alt="Matcha latte">
+            <div>
+              <div class="mi-name">Matcha Latte</div>
+              <div class="mi-desc">Ceremonial-grade matcha, steamed milk</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.80</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1637572815755-c4b80092dce1?auto=format&fit=crop&w=200&q=80" alt="Chocolate Fudge drink">
+            <div>
+              <div class="mi-name">Chocolate Fudge</div>
+              <div class="mi-desc">Rich cocoa with steamed milk</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1601390395693-364c0e22031a?auto=format&fit=crop&w=200&q=80" alt="Thai milk tea">
+            <div>
+              <div class="mi-name">Thai Milk Tea</div>
+              <div class="mi-desc">Classic sweet and creamy</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.30</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1656936637945-571e3f0893f9?auto=format&fit=crop&w=200&q=80" alt="Fresh lemonade">
+            <div>
+              <div class="mi-name">Fresh Lemonade</div>
+              <div class="mi-desc">House-made, lightly sparkling</div>
+            </div>
+          </div>
+          <div class="mi-price">$3.80</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="menu-section hidden" id="tab-food">
+        <h3>Food &amp; Bites</h3>
+        <div class="full-menu-grid">
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=200&q=80" alt="Butter croissant">
+            <div>
+              <div class="mi-name">Butter Croissant</div>
+              <div class="mi-desc">Baked fresh every morning</div>
+            </div>
+          </div>
+          <div class="mi-price">$3.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1515041761709-f9fc96e04cd3?auto=format&fit=crop&w=200&q=80" alt="Avocado toast">
+            <div>
+              <div class="mi-name">Avocado Toast</div>
+              <div class="mi-desc">Sourdough, chili flakes, lime</div>
+            </div>
+          </div>
+          <div class="mi-price">$6.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1680674774705-90b4904b3a7f?auto=format&fit=crop&w=200&q=80" alt="Nasi goreng bites">
+            <div>
+              <div class="mi-name">Nasi Goreng Bites</div>
+              <div class="mi-desc">Bite-size fried rice, fried egg</div>
+            </div>
+          </div>
+          <div class="mi-price">$7.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-left">
+            <img class="mi-thumb" src="https://images.unsplash.com/photo-1632931057819-4eefffa8e007?auto=format&fit=crop&w=200&q=80" alt="Banana bread slice">
+            <div>
+              <div class="mi-name">Banana Bread Slice</div>
+              <div class="mi-desc">Warm, with cinnamon butter</div>
+            </div>
+          </div>
+          <div class="mi-price">$4.00</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 18L6 9L9 14L12 5L15 13L18 8L21 18" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          WISTARA
+        </div>
+        <p>A hangout experience with great atmosphere. Boost your productivity and build your mood with a short break in the most comfortable place.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">X</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="facility.html">Facility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html">Careers</a></li>
+          <li><a href="index.html#blog">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get In Touch</h5>
+        <ul>
+          <li><a href="tel:4065550120">📞 (406) 555-0120</a></li>
+          <li><a href="mailto:hello@wistaracoffee.com">✉️ hello@wistaracoffee.com</a></li>
+          <li><a href="contact.html">📍 123 Coffee Lane, Wistara City</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      © 2026 Wistara Coffee Space — Hangout experience with great atmosphere
+    </div>
+  </footer>
+
+<script>
+/* Hamburger */
+const ham = document.getElementById('ham');
+const drawer = document.getElementById('drawer');
+const mobLinks = document.querySelectorAll('.mob-link');
+if (drawer) drawer.style.display = 'flex';
+if (ham) {
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    drawer.classList.toggle('open');
+    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  });
+}
+mobLinks.forEach(a => a.addEventListener('click', () => {
+  ham.classList.remove('open');
+  drawer.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+/* Scroll reveal */
+const cards = document.querySelectorAll('.blog-card, .fun-thumbs .thumb, .latte-row, .hero-img-wrap, .overview-img, .fun-main-img, .team-card, .review-card, .value-card, .gallery-grid img');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+cards.forEach((el, i) => {
+  el.classList.add('reveal-card');
+  el.style.transitionDelay = (i % 3) * 0.1 + 's';
+  obs.observe(el);
+});
+
+/* Menu tab filtering */
+const menuTabs = document.querySelectorAll('.menu-tab');
+if (menuTabs.length) {
+  menuTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      menuTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const targetId = tab.getAttribute('data-target');
+      document.querySelectorAll('.menu-section').forEach(section => {
+        section.classList.toggle('hidden', section.id !== targetId);
+      });
+    });
+  });
+}
+
+</script>
+</body>
+</html>
